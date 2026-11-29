@@ -1,6 +1,7 @@
 package es.rafapuig.pmdm.compose.learning.concepts.state.examples.person_developer.preview
 
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
+import androidx.compose.ui.tooling.preview.datasource.CollectionPreviewParameterProvider
 import es.rafapuig.pmdm.compose.learning.concepts.state.examples.person_developer.model.Person
 import es.rafapuig.pmdm.compose.learning.concepts.state.examples.person_developer.model.persons
 
@@ -14,3 +15,5 @@ class PersonProvider : PreviewParameterProvider<Person> {
     override val values: Sequence<Person>
         get() = persons.asSequence()
 }
+
+class PersonsProvider : CollectionPreviewParameterProvider<Person>(persons)
