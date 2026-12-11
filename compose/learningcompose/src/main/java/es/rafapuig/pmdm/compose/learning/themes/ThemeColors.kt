@@ -2,7 +2,6 @@ package es.rafapuig.pmdm.compose.learning.themes
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ExperimentalGridApi
 import androidx.compose.foundation.layout.Grid
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -38,7 +37,7 @@ fun ColorBox(
     }
 }
 
-@OptIn(ExperimentalGridApi::class)
+
 @Composable
 fun ThemeColors(modifier: Modifier = Modifier) {
     Grid(config = {
