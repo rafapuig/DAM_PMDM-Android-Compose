@@ -1,36 +1,29 @@
 package es.rafapuig.pmdm.compose.learning.components.images.coil.remember_async_image_painter
 
 import android.util.Log
-import android.widget.ProgressBar
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import coil3.compose.AsyncImagePainter
 import coil3.compose.rememberAsyncImagePainter
+import coil3.compose.rememberConstraintsSizeResolver
 import coil3.request.ImageRequest
 import coil3.request.maxBitmapSize
 import coil3.size.Dimension
@@ -48,7 +41,7 @@ import kotlin.random.Random
  * Es decir, usa el tamaño original para su decodificación.
  *
  * En este ejemplo, vamos a hacer que se descargue la imagen más pesado posible
- * desde el servidor y que Coil la cargue a su tamaño original
+ * desde el servidor y que Coil la decodifique a su tamaño original
  */
 
 /**
@@ -72,7 +65,7 @@ private fun RememberAsyncImagePainterDemo() {
     // Obtenemos las dimensiones de la pantalla y recordarlas entre recomposiciones
     val (screenWidth, screenHeight) = remember { context.getScreenSize() }
 
-    // Calcular el alto y el anho de la imagen a obtener del API Lorem Picsum
+    // Calcular el alto y el ancho de la imagen a obtener del API Lorem Picsum
     /**
      * Si la pantalla es más ancha que larga (landscape) el ancho será el máximo y el alto proporcional
      * Si la es más larga que ancha (portrait) el alto será el máximo y el ancho proporcional
@@ -94,6 +87,16 @@ private fun RememberAsyncImagePainterDemo() {
      */
     val imageUrl = "https://picsum.photos/${width}/${height}?random=${random}"
 
+    /**
+     * Según la web de Coil existe una función `rememberConstraintsSizeResolver`
+     * que ya hace esto:
+     * ```
+     * val sizeResolver = remember {
+     *         ConstraintsSizeResolver()
+     * }
+     * ```
+     */
+    val sizeResolver = rememberConstraintsSizeResolver()
 
     /**
      * Tenemos que utilizar una ImageRequest de Coil porque
@@ -105,6 +108,7 @@ private fun RememberAsyncImagePainterDemo() {
     val request = remember(imageUrl) {
         ImageRequest.Builder(context)
             .data(imageUrl)
+            .size(sizeResolver)
             /**
              * Por defecto, Coil decodifica bitmaps a un máximo de 4096 píxeles
              * Si queremos podemos modificar ese tamaño límite
@@ -116,47 +120,42 @@ private fun RememberAsyncImagePainterDemo() {
             .build()
     }
 
+    /**
+     * Ahora ponemos todos los callbacks como argumentos de onSuccess, onError, onLoading ...
+     *
+     * La lambda nos permite acceder al estado mediante it y ya convertido al tipo concreto
+     */
+
     val painter = rememberAsyncImagePainter(
-        model = request
+        model = request,
+
+        onSuccess = {
+            isLoading = false
+
+            val image = it.result.image
+
+            val w = image.width
+            val h = image.height
+
+            val imageSize = it.painter.intrinsicSize
+
+            val width = imageSize.width
+            val height = imageSize.height
+
+            Log.d(TAG, "Painter: $width x $height, Image: $w x $h")
+        },
+
+        onLoading = {
+            isLoading = true
+        },
+
+        onError = {
+            error = it.result.throwable.toString()
+            isLoading = false
+            isError = true
+        }
     )
 
-    val state by painter.state.collectAsStateWithLifecycle()
-
-    LaunchedEffect(state) {
-        when (state) {
-            is AsyncImagePainter.State.Success -> {
-                isLoading = false
-
-                val image = (state as AsyncImagePainter.State.Success).result.image
-
-                val w = image.width
-                val h = image.height
-
-                val imageSize = state.painter!!.intrinsicSize
-
-                val width = imageSize.width
-                val height = imageSize.height
-
-                Log.d(TAG, "Painter: $width x $height, Image: $w x $h")
-            }
-
-            //else -> Unit
-            AsyncImagePainter.State.Empty -> {
-                isLoading = false
-                isError = false
-            }
-
-            is AsyncImagePainter.State.Error -> {
-                error = (state as AsyncImagePainter.State.Error).result.throwable.toString()
-                isLoading = false
-                isError = true
-            }
-
-            is AsyncImagePainter.State.Loading -> {
-                isLoading = true
-            }
-        }
-    }
 
     if (isLoading) {
         Box(
@@ -190,6 +189,7 @@ private fun RememberAsyncImagePainterDemo() {
         contentScale = ContentScale.FillWidth,
         modifier = Modifier
             //.systemBarsPadding()
-            .fillMaxWidth()
+            .fillMaxWidth(1f)
+            .then(sizeResolver)
     )
 }
