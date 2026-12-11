@@ -21,7 +21,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 
 /**
- * Estados de Compose State<T> y MutableState<T>
+ * Estados de Compose `State<T>` y `MutableState<T>`
  *
  * En Compose un estado es un valor que puede cambiar a lo largo del tiempo
  *
@@ -93,14 +93,21 @@ fun test() {
 
     // Realizar operaciones que modifiquen el número de elementos de la colección
     // o cambiar elementos por otros producen un cambio de estado
+
+    // Para listas
     numbersState.add(5)
     numbersState += 6
     numbersState.remove(2)
     numbersState -= 1
+    numbersState[0] = 100
 
+    // Para conjuntos
     daysState.add("domingo")
+    daysState += "sábado"
+    daysState -= "sábado"
 
-    countryToCapital["Portugal"] = "Lisboa"
+    // Para mapas
+    countryToCapital["Portugal"] = "Lisboa" // Si no está lo añade
     countryToCapital -= "Portugal"
     countryToCapital += "Alemania" to "Berlin"
 }
@@ -110,7 +117,7 @@ fun test() {
  * es llamada de nuevo por el runtime de Compose cuando se produce un cambio en ese estado
  * para se vuelva a generar el pedazo de UI del que se encarga la función
  * teniendo el nuevo valor del estado
- * Este fenómeno se denomina recomposición
+ * Este fenómeno se denomina RECOMPOSICIÓN
  */
 
 @Preview

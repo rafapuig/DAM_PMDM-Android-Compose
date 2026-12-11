@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -55,6 +56,7 @@ fun <T> EditableDropDown(
 
 
     ExposedDropdownMenuBox(
+        modifier = modifier,
         expanded = expanded && filteredItems.isNotEmpty(),
         onExpandedChange = { expanded = !expanded }
     ) {
@@ -101,7 +103,10 @@ fun EditableDropDownPreview() {
     var city by remember { mutableStateOf("") }
 
     Scaffold { innerPadding ->
-        Column(modifier = Modifier.padding(innerPadding)) {
+        Column(
+            modifier = Modifier.padding(innerPadding)
+        ) {
+
             EditableDropDown(
                 value = city,
                 items = SampleData.Cities,
@@ -109,7 +114,9 @@ fun EditableDropDownPreview() {
                 onValueChange = { city = it },
                 modifier = Modifier.fillMaxWidth()
             )
+
             Spacer(Modifier.height(16.dp))
+
             Text(text = city)
         }
     }

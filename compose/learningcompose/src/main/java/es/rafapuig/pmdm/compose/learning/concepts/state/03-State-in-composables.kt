@@ -36,7 +36,7 @@ import es.rafapuig.pmdm.compose.learning.concepts.recomposition.TAG
 @Composable
 fun MyComposableWithSideEffects() {
 
-    Log.i("MyComposableWithSideEffects", "Recomposición")
+    Log.i(TAG, "Recomposición")
 
     /**
      * Esta instrucción se ejecuta en cada recomposición
@@ -67,7 +67,7 @@ fun MyComposableWithSideEffects() {
  * y se reutilice durante las recomposiciones.
  * Por tanto, necesitamos una función que ejecute la instrucción que crea el estado
  * durante la composición inicial y que devuelva el estado.
- * Esta función se llama remember.
+ * Esta función se llama `remember`.
  */
 
 @Composable
