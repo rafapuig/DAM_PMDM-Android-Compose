@@ -18,6 +18,7 @@ import es.rafapuig.pmdm.compose.learning.ui.theme.PMDMComposeTheme
 import es.rafapuig.pmdm.compose.learning.ui.theme.other.AppTheme
 import es.rafapuig.pmdm.compose.learning.ui.theme.other.onPrimaryDark
 import es.rafapuig.pmdm.compose.learning.ui.theme.pastel.PastelTheme
+import es.rafapuig.pmdm.compose.learning.ui.theme.strawberries.StrawberriesTheme
 
 @Composable
 fun ColorBox(
@@ -98,7 +99,23 @@ fun ThemeColors(modifier: Modifier = Modifier) {
 @Preview(widthDp = 640)
 @Composable
 private fun ThemeColorsPreview() {
-    PastelTheme() {
+    PMDMComposeTheme {
+        ThemeColors()
+    }
+}
+
+@Preview(widthDp = 640)
+@Composable
+private fun ThemeColorsPastelPreview() {
+    PastelTheme {
+        ThemeColors()
+    }
+}
+
+@Preview(widthDp = 640)
+@Composable
+private fun ThemeColorsStrawberriesPreview() {
+    StrawberriesTheme {
         ThemeColors()
     }
 }

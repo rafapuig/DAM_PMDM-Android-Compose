@@ -1,4 +1,4 @@
-package es.rafapuig.pmdm.compose.learning.components.scaffold
+package es.rafapuig.pmdm.compose.learning.components.scaffold.appbars
 
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
@@ -13,7 +13,6 @@ import androidx.compose.material.icons.filled.AttachFile
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconToggleButton
@@ -34,7 +33,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.tooling.preview.Preview
 import es.rafapuig.pmdm.compose.learning.ui.theme.pastel.PastelTheme
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ScaffoldWithTopAppBarDemo() {
     /**
