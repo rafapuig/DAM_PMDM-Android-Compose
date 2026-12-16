@@ -14,7 +14,7 @@ class NotePadViewModel : ViewModel() {
      * Para controlar los cambios de estado la referencia mutable se hace privada
      * asi solamente se puede cambiar el estado desde dentro del ViewModel
      * y desde fuera solo se puede leer el estado con versión de solo lectura
-     * obtenida mendiate la función asStateFlow()
+     * obtenida mediante la función asStateFlow()
      */
     private val _text = MutableStateFlow("")
     val text = _text.asStateFlow()
@@ -22,14 +22,14 @@ class NotePadViewModel : ViewModel() {
 
     /**
      * Actualiza el estado de la UI
-     * Para ello usamos el metodo update de MutableStateFlow
-     * Es la mejor forma ya que la lambda se ejecuta de manera atomica
-     * y es segura para multihilo
+     * Para ello usamos el metodo [update] de [MutableStateFlow]
+     * Es la mejor forma, ya que la lambda se ejecuta de manera atómica
+     * y es segura para multi-hilo.
      */
     fun onTextChange(newText: String) {
-        /** Modificamos el estado del stateFlow mediate la función update */
+        /** Modificamos el estado del [StateFlow] mediante la función update */
         _text.update { newText }
-        // En este caso particular también podríamos haber usado el método value
+        // En este caso particular también podríamos haber usado el metodo value
         // _text.value = newText
     }
 }

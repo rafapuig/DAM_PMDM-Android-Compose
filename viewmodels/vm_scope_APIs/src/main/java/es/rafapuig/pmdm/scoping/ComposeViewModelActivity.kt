@@ -21,7 +21,7 @@ class ComposeViewModelActivity : ComponentActivity() {
                 /**
                  * En Compose obtenemos el ViewModelStoreOwner
                  * a través del LocalViewModelStoreOwner
-                 * (En este codigo es equivalente a usar la referencia a la Activity)
+                 * (En este código es equivalente a usar la referencia a la Activity)
                  */
                 val owner =
                     LocalViewModelStoreOwner.current!!

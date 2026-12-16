@@ -61,7 +61,7 @@ fun UiStateDemoScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text("Mayusculas")
+                Text("Mayúsculas")
                 Switch(
                     checked = uiState.upperCase,
                     onCheckedChange = onUpperCaseChange

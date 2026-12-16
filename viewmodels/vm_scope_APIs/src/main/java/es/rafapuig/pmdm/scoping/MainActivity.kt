@@ -10,10 +10,10 @@ import es.rafapuig.pmdm.scoping.presentation.screens.NotePadScreen
 import es.rafapuig.pmdm.scoping.ui.theme.PMDMComposeTheme
 
 /**
- * La clase Activity implementa la interface ViewModelStoreOwner
+ * La clase [Activity] implementa la interface [ViewModelStoreOwner]
  *
  * En este caso vamos a obtener el ViewModel asociado con la Activity
- * (Se creará una instancia si no existe niguna asociada todavía
+ * (Se creará una instancia si no existe ninguna asociada todavía
  * y si existe se devolverá la referencia a la misma)
  *
  * Cuando se destruya la actividad, debido a un cambio de configuración,
@@ -23,7 +23,7 @@ import es.rafapuig.pmdm.scoping.ui.theme.PMDMComposeTheme
 class MainActivity : ComponentActivity() {
 
     /**
-     * Tratar de obtener un ViewModel antes de que la Activity este en
+     * Tratar de obtener un ViewModel antes de que la Activity esté en
      * el estado CREATED de su ciclo de vida no es correcto.
      * Producirá esta excepción:
      *
@@ -56,7 +56,7 @@ class MainActivity : ComponentActivity() {
 
     /**
      * Forma alternativa de obtener el ViewModel asociado a la Activity
-     * más kotlin idiomatica mediante el operador de indexación
+     * más kotlin idiomática mediante el operador de indexación
      */
     val viewModel: NotePadViewModel by lazy {
         println("Obteniendo la instancia del ViewModel... (by lazy)")

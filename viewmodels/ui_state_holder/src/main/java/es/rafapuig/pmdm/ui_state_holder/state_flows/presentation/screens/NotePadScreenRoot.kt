@@ -9,9 +9,9 @@ import es.rafapuig.pmdm.ui_state_holder.state_flows.presentation.NotePadViewMode
 
 /**
  * El viewModel en este ejemplo, mantiene el estado de la UI
- * mediante el uso de StateFlows
+ * mediante el uso de State Flows
  * Para transformar un StateFlow en un estado observable de Compose se utiliza
- * la función collectAsStateWithLifecycle()
+ * la función [collectAsStateWithLifecycle]
  */
 @Composable
 fun NotePadScreenRoot(
