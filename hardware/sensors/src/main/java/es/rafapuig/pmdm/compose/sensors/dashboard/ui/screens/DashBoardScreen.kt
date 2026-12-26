@@ -1,6 +1,5 @@
 package es.rafapuig.pmdm.compose.sensors.dashboard.ui.screens
 
-import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,14 +47,10 @@ fun DashboardScreen(
 }
 
 
-
-
-@Preview(showBackground = true,
-    uiMode = Configuration.UI_MODE_NIGHT_YES or Configuration.UI_MODE_TYPE_NORMAL
-)
+@Preview(showSystemUi = true)
 @Composable
 fun DashboardScreenPreview() {
-    PMDMComposeTheme {
+    PMDMComposeTheme(darkTheme = true) {
         DashboardScreen(
             SensorsUiState(
                 accelerometer = AccelerometerData(1f, 2f, 3f),

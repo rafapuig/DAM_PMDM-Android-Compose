@@ -94,7 +94,7 @@ fun BallScreen(
 @Preview(showBackground = true)
 @Composable
 fun BallScreenPreview() {
-    PMDMComposeTheme {
+    PMDMComposeTheme(darkTheme = true) {
         BallScreen()
     }
 }

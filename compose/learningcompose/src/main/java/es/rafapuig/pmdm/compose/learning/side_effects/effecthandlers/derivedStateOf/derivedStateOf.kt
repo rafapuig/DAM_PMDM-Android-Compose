@@ -19,7 +19,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import kotlin.math.pow
 
 /**
- * Con derivedStateOf el calculo del valor derivado de un estado
+ * Con derivedStateOf el cálculo del valor derivado de un estado
  * se cachea y no se vuelve a recalcular en cada recomposición, solamente cuando
  * el estado del que deriva cambia
  */

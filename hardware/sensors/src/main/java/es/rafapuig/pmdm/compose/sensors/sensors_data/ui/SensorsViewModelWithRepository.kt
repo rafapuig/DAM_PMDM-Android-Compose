@@ -24,20 +24,20 @@ class SensorsViewModelWithRepository(
 
     private fun <T> Flow<T>.stateIn(initialValue: T) = stateIn(
         viewModelScope,
-        SharingStarted.Companion.WhileSubscribed(5_000),
+        SharingStarted.WhileSubscribed(5_000),
         initialValue
     )
 
     val accelerometerState =
-        repository.accelerometerFlow()
-            .stateIn(AccelerometerData.Companion.Zero)
+        repository.accelerometerFlow
+            .stateIn(AccelerometerData.Zero)
 
     val gyroscopeState =
-        repository.gyroscopeFlow()
-            .stateIn(GyroscopeData.Companion.Zero)
+        repository.gyroscopeFlow
+            .stateIn(GyroscopeData.Zero)
 
     val lightState =
-        repository.lightFlow()
+        repository.lightFlow
             .stateIn(LightData(0f))
 
     @JvmField

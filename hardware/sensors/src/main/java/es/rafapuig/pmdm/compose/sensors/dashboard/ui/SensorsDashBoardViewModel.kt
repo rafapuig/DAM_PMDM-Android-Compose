@@ -65,7 +65,7 @@ class SensorsDashBoardViewModel(application: Application) : AndroidViewModel(app
         SensorsUiState(a, g, l)
     }.stateIn(
         viewModelScope,
-        SharingStarted.Companion.WhileSubscribed(stopTimeout),
+        SharingStarted.WhileSubscribed(stopTimeout),
         SensorsUiState()
     )
 

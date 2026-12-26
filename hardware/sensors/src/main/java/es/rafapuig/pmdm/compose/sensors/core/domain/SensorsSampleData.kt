@@ -1,6 +1,5 @@
 package es.rafapuig.pmdm.compose.sensors.core.domain
 
-import es.rafapuig.pmdm.compose.sensors.core.HISTORY_SIZE
 import es.rafapuig.pmdm.compose.sensors.core.domain.model.AccelerometerData
 import es.rafapuig.pmdm.compose.sensors.core.domain.model.GyroscopeData
 import es.rafapuig.pmdm.compose.sensors.core.domain.model.LightData

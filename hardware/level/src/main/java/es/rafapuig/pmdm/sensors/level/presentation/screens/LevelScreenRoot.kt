@@ -7,7 +7,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import es.rafapuig.pmdm.sensors.level.presentation.LevelViewModel
 
 @Composable
-fun LevelScreenRoot(viewModel: LevelViewModel = viewModel()) {
+fun LevelScreenRoot(
+    viewModel: LevelViewModel = viewModel()
+) {
 
     val state by viewModel.levelUiState.collectAsStateWithLifecycle()
 

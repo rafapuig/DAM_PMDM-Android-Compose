@@ -1,12 +1,10 @@
 package es.rafapuig.pmdm.sensors.level.presentation
 
 import android.app.Application
-import android.content.Context
 import android.content.Context.SENSOR_SERVICE
 import android.hardware.SensorManager
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import es.rafapuig.pmdm.sensors.level.domain.accelerometerFlow
 import es.rafapuig.pmdm.sensors.level.domain.model.AccelerometerData

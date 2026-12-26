@@ -1,4 +1,4 @@
-package es.rafapuig.pmdm.compose.sensors.ui.navigation.routes
+package es.rafapuig.pmdm.compose.sensors.dashboard.ui.navigation.routes
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -8,11 +8,14 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import es.rafapuig.pmdm.compose.sensors.dashboard.ui.SensorsDashBoardViewModel
-import es.rafapuig.pmdm.compose.sensors.sensors_data.ui.SensorsUiState
 import es.rafapuig.pmdm.compose.sensors.dashboard.ui.screens.DashboardScreen
+import es.rafapuig.pmdm.compose.sensors.sensors_data.ui.SensorsUiState
+
 
 @Composable
-fun DashboardScreenRoute(viewModel: SensorsDashBoardViewModel = viewModel()) {
+fun DashboardScreenRoute(
+    viewModel: SensorsDashBoardViewModel = viewModel()
+) {
 
     val lifecycleOwner = LocalLifecycleOwner.current
 

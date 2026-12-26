@@ -6,7 +6,6 @@
       <GradleProjectSettings>
         <option name="testRunner" value="CHOOSE_PER_TEST" />
         <option name="externalProjectPath" value="$PROJECT_DIR$" />
-        <option name="gradleJvm" value="jbr-21" />
         <option name="modules">
           <set>
             <option value="$PROJECT_DIR$" />
@@ -72,6 +71,7 @@
             <option value="$PROJECT_DIR$/compose/learningcompose" />
             <option value="$PROJECT_DIR$/compose/previews" />
             <option value="$PROJECT_DIR$/compose/resources" />
+            <option value="$PROJECT_DIR$/compose/side_effects" />
             <option value="$PROJECT_DIR$/examples" />
             <option value="$PROJECT_DIR$/examples/compose" />
             <option value="$PROJECT_DIR$/examples/compose/futbol" />

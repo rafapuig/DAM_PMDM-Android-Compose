@@ -11,15 +11,13 @@ import kotlinx.coroutines.flow.asFlow
 
 object SensorsRepositoryMock : SensorsRepository {
 
-    override fun accelerometerFlow(): Flow<AccelerometerData> =
-        accelerometerSampleData.asFlow()
+    override val accelerometerFlow: Flow<AccelerometerData>
+        get() = accelerometerSampleData.asFlow()
 
+    override val gyroscopeFlow: Flow<GyroscopeData>
+        get() = gyroscopeSampleData.asFlow()
 
-    override fun gyroscopeFlow(): Flow<GyroscopeData> =
-        gyroscopeSampleData.asFlow()
-
-
-    override fun lightFlow(): Flow<LightData> =
-        lightSampleData.asFlow()
+    override val lightFlow: Flow<LightData>
+        get() = lightSampleData.asFlow()
 
 }

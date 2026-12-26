@@ -17,16 +17,13 @@ class SensorsRepositoryImpl(
     val sensorManager = applicationContext
         .getSystemService(Context.SENSOR_SERVICE) as SensorManager
 
+    override val accelerometerFlow: Flow<AccelerometerData>
+        get() = sensorManager.accelerometerFlow()
 
-    override fun accelerometerFlow(): Flow<AccelerometerData> =
-        sensorManager.accelerometerFlow()
+    override val gyroscopeFlow: Flow<GyroscopeData>
+        get() = sensorManager.gyroscopeFlow()
 
-
-    override fun gyroscopeFlow(): Flow<GyroscopeData> =
-        sensorManager.gyroscopeFlow()
-
-
-    override fun lightFlow(): Flow<LightData> =
-        sensorManager.lightFlow()
+    override val lightFlow: Flow<LightData>
+        get() = sensorManager.lightFlow()
 
 }

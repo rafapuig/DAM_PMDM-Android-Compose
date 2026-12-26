@@ -6,7 +6,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import es.rafapuig.pmdm.compose.sensors.core.domain.model.LightData
 import es.rafapuig.pmdm.compose.sensors.core.ui.utils.format
-import es.rafapuig.pmdm.compose.sensors.ui.components.GraphBar
 
 @Composable
 fun LightGraph(light: LightData) {

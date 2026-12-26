@@ -6,7 +6,10 @@ import es.rafapuig.pmdm.compose.sensors.core.domain.model.LightData
 import kotlinx.coroutines.flow.Flow
 
 interface SensorsRepository {
-    fun accelerometerFlow(): Flow<AccelerometerData>
-    fun gyroscopeFlow(): Flow<GyroscopeData>
-    fun lightFlow(): Flow<LightData>
+
+    val accelerometerFlow: Flow<AccelerometerData>
+
+    val gyroscopeFlow: Flow<GyroscopeData>
+
+    val lightFlow: Flow<LightData>
 }

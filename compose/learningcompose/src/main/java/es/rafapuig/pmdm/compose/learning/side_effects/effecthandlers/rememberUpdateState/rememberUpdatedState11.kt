@@ -60,8 +60,8 @@ fun Counter(
                  * se cachea al valor que tiene cuando se inicia
                  * la corrutina del LaunchedEffect
                  * Es decir, cuando se recompone el composable Counter
-                 * con un nuevo valor del parametro step
-                 * este nuevo valor no se usa en la ejecucion del bloque
+                 * con un nuevo valor del parámetro step
+                 * este nuevo valor no se usa en la ejecución del bloque
                  * de la corrutina
                  */
                 //internalCounter += step

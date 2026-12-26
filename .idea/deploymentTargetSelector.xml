@@ -258,23 +258,27 @@
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="ScaffoldWithTopAppBarDemoPreview">
+      <SelectionState runConfigName="compose.side_effects">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="FabDemoPreview">
+      <SelectionState runConfigName="RememberUpdateStateDemo111">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="FlexibleBottomAppBarDemoPreview">
+      <SelectionState runConfigName="RememberUpdateStateContentPreview">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="ToolTipDemoPreview">
+      <SelectionState runConfigName="DerivedStateDemoPreview">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="MainScreenPreview">
+      <SelectionState runConfigName="SearchListExamplePreview">
+        <option name="selectionMode" value="DROPDOWN" />
+        <DialogSelection />
+      </SelectionState>
+      <SelectionState runConfigName="ScrollToTopDerivedStateDemoPreview">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
