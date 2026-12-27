@@ -11,6 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import es.rafapuig.pmdm.side_effects.effect_handlers.derivedStateOf.DerivedStateSimpleDemo
 import es.rafapuig.pmdm.side_effects.ui.theme.PMDMComposeTheme
 
 class MainActivity : ComponentActivity() {
@@ -18,30 +19,13 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            PMDMComposeTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
+            PMDMComposeTheme(darkTheme = true) {
+                Scaffold { innerPadding ->
+                    DerivedStateSimpleDemo(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    PMDMComposeTheme {
-        Greeting("Android")
     }
 }

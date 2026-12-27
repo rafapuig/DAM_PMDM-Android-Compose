@@ -106,7 +106,9 @@ private fun ScrollListWithRememberKey(
             if (showButton) {
                 FloatingActionButton(
                     onClick = {
-                        coroutineScope.launch { listState.animateScrollToItem(0) }
+                        coroutineScope.launch {
+                            listState.animateScrollToItem(0)
+                        }
                     },
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
@@ -118,6 +120,7 @@ private fun ScrollListWithRememberKey(
         }
     }
 }
+
 
 @Composable
 private fun ScrollListWithDerivedStateOf(
@@ -167,7 +170,9 @@ private fun ScrollListWithDerivedStateOf(
             if (showButton) {
                 FloatingActionButton(
                     onClick = {
-                        coroutineScope.launch { listState.animateScrollToItem(0) }
+                        coroutineScope.launch {
+                            listState.animateScrollToItem(0)
+                        }
                     },
                     modifier = Modifier
                         .align(Alignment.BottomEnd)

@@ -30,7 +30,7 @@ Estos composables aíslan su contenido en un scope diferente:
 - **Pager** (Accompanist / Compose Foundation)
 - **Effects que crean scopes internos**:
     - `LaunchedEffect`
-    - `SideEffect`
+    - `side_effect`
     - `DisposableEffect`
     - `produceState`
 

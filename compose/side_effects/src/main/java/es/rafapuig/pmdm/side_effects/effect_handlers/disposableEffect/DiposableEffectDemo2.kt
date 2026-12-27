@@ -1,15 +1,13 @@
-package es.rafapuig.pmdm.compose.learning.side_effects.effecthandlers.disposableEffect
+package es.rafapuig.pmdm.side_effects.effect_handlers.disposableEffect
 
 import android.content.Context
 import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -18,29 +16,25 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
-import coil3.request.Disposable
-import es.rafapuig.pmdm.compose.learning.ui.theme.PMDMComposeTheme
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
+import es.rafapuig.pmdm.side_effects.ui.theme.PMDMComposeTheme
 
 
 @Composable
 fun Sensor() {
-    var counter by remember { mutableStateOf(0) }
 
-    Text(text = "$counter", fontSize = 128.sp)
+    var luxValue by remember { mutableIntStateOf(0) }
+
+    Text(text = "$luxValue", fontSize = 128.sp)
 
     val context = LocalContext.current
 
@@ -58,7 +52,7 @@ fun Sensor() {
             override fun onSensorChanged(event: SensorEvent?) {
                 println("onSensorChanged...")
                 event?.let {
-                    counter = it.values[0].toInt()
+                    luxValue = it.values[0].toInt()
                 }
             }
         }
@@ -70,8 +64,11 @@ fun Sensor() {
          */
         onDispose {
             println("DisposableEffectDemo2 onDispose")
-            /** Si no desregistramos aqui el listener se seguiran produciendo llamadas a onSensorChanged */
-            //sensorManager.unregisterListener(listener)
+            /**
+             * Si no desregistramos aquí el listener
+             * se seguirán produciendo llamadas a onSensorChanged
+             */
+            sensorManager.unregisterListener(listener)
         }
     }
 
@@ -79,7 +76,9 @@ fun Sensor() {
 
 
 @Composable
-fun DisposableEffectDemo2(modifier: Modifier = Modifier) {
+fun DisposableEffectDemo2(
+    modifier: Modifier = Modifier
+) {
 
     var toggle by remember { mutableStateOf(false) }
 
@@ -112,8 +111,8 @@ fun DisposableEffectDemo2(modifier: Modifier = Modifier) {
 
 @Preview(showSystemUi = true)
 @Composable
-fun DisposableEffectDemo2Preview() {
-    PMDMComposeTheme {
+private fun DisposableEffectDemo2Preview() {
+    PMDMComposeTheme(darkTheme = true) {
         Scaffold { innerPadding ->
             DisposableEffectDemo2(Modifier.padding(innerPadding))
         }
