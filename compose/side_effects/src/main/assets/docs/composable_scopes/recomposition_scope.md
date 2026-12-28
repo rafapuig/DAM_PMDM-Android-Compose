@@ -32,7 +32,7 @@ Estos composables aíslan su contenido en un scope diferente:
     - `LaunchedEffect`
     - `side_effect`
     - `DisposableEffect`
-    - `produceState`
+    - `produce_state`
 
 Estos composables usan internamente `content: @Composable` lambdas que se consideran scopes independientes.
 

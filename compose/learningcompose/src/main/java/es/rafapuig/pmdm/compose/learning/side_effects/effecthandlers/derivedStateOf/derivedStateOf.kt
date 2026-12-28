@@ -1,4 +1,4 @@
-package es.rafapuig.pmdm.compose.learning.side_effects.effecthandlers
+package es.rafapuig.pmdm.compose.learning.side_effects.effecthandlers.derivedStateOf
 
 import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
@@ -33,7 +33,7 @@ fun DerivedStateDemo() {
     }
 
     /**
-     * Nos evitaremos calculos innecesarios si el estado de enabled no cambia
+     * Nos evitaremos recomposiciones innecesarias si el estado de enabled no cambia
      * Solamente en condiciones umbral, cuando pasamos de 0 a 1 caracteres
      */
     val enabled by remember { derivedStateOf { numberText.isNotEmpty() } }

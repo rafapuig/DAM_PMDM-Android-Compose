@@ -4,7 +4,7 @@ Este documento resume cómo manejar efectos secundarios, estados derivados, flow
 
 ---
 
-## 1. `derivedStateOf`
+## 1. `derived_state_of`
 
 - Sirve para crear **valores derivados calculados** a partir de estados de Compose.
 - Debe ser **puro y síncrono**.
@@ -25,7 +25,7 @@ val state = derivedStateOf {
 ```
 
 ### Si necesitas corrutinas
-- Usa `LaunchedEffect`, `produceState` o ViewModel.
+- Usa `LaunchedEffect`, `produce_state` o ViewModel.
 
 ---
 

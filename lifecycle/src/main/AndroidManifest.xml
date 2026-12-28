@@ -180,7 +180,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".awareness.ObserverActivity"
+            android:name=".awareness.intro.ObserverActivity"
             android:exported="true"
             android:label="@string/title_activity_observer"
             android:theme="@style/Theme.PMDMCompose">

@@ -26,7 +26,8 @@ fun ComposableWithLaunchedEffect() {
 
     var red by remember { mutableFloatStateOf(0f) }
 
-    Box(// Depende de red, se recompone cuando cambia
+    // Lee el estado delegado en red, se recompone cuando cambia
+    Box(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(red = red, 0f, 0f))

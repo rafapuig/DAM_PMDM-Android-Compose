@@ -262,23 +262,23 @@
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="DisposableEffectDemoPreview">
+      <SelectionState runConfigName="LocationActivity">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="DisposableEffectDemo2Preview">
+      <SelectionState runConfigName="LocationActivity (1)">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="ProduceStateLuxSensorDemoPreview">
+      <SelectionState runConfigName="LocationActivity (2)">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="RecompositionDemo">
+      <SelectionState runConfigName="SensorPreview">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="RecompositionDemoPreview">
+      <SelectionState runConfigName="Preview">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>

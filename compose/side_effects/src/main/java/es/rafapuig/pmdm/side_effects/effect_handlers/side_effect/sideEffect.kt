@@ -1,4 +1,4 @@
-package es.rafapuig.pmdm.compose.learning.side_effects.effecthandlers
+package es.rafapuig.pmdm.side_effects.effect_handlers.side_effect
 
 import android.util.Log
 import androidx.compose.foundation.layout.fillMaxSize
